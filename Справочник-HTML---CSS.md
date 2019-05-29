@@ -50,11 +50,12 @@ Content => width || height
 
 # Трансформации и перемещение
 ```
-position: static | relative | fixed | absolute; - позиционирование 
+position: static | relative | fixed | absolute | sticky; - позиционирование 
   static - отображается обычно 
   relative - занимает место, сдвигается относительно своей позиции top, right, bottom, left
   fixed - не занимает место, фиксируется на экране top, right, bottom, left
   absolute - не занимает место, сдвигается относительно тела документа top, right, bottom, left
+  sticky - прилипает к границе вьюпорта при достижении этой границы при скролле, top, right, bottom, left
   
 z-index: #; - чем больше, тем выше располагается блок среди своих спозиционированных братьев.
 ```
