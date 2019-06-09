@@ -236,8 +236,31 @@ var result = nodeA.compareDocumentPosition(nodeB); //  возвращает би
 * 100000 / 32 / Зарезервировано для браузера
 
 ## Добавление и удаление узлов
+Все методы создания, вставки и удаления элемента возвращают элемент.
 
+### Создание элемента: createElement
+* `document.createElement(tag);` - создаёт новый элемент с указанным тегом
+* `document.createTextNode(text);` - создаёт текстовый узел 
 
+### Создание сообщения
+```
+var div = document.createElement('div'); // Создаём элемент
+div.className = "green grass"; // Даём ему классы
+div.innerHTML = "Hello~(-v-)~"; // Добавляем ему текст
+```
+
+### Добавление элемента: appendChild, insertBefore
+* `parentElem.appendChild(elem);` - добавляет `elem` в конец дочерних элементов `parentElem`
+* `parentElem.insertBefore(elem, nextSibling);` - добавляет `elem` перед `nextSibling` в `parentElem`
+
+### Клонирование узлов: cloneNode
+Проще скопировать элемент и изменить его текст, чем создать новый.
+* `elem.cloneNode(true);` - вернёт глубокую копию элемента
+* `elem.cloneNode(false)` - вернёт копию без детей
+
+### Удаление узлов: removeChild
+* `parentElem.removeChild(elem);` - удаляет `elem` из списка детей `parentElem`
+* `parentElem.replaceChild(newElem, elem);` - заменяет `elem` на `newElem` в списке детей `parentElem`
 
 
 ##
