@@ -297,8 +297,25 @@ var fragment = document.createDocumentFragment(); - кроссбраузерны
 * **document.writeln(str);** - вписывает строку с переносом строки
 
 ## Стили: getComputedStyle
-###
-###
+### Стили элемента: свойство style
+Свойство **element.style** возвращает объект, дающий доступ к стилю элемента на чтение и запись.
+> Единицы измерения ОБЯЗАТЕЛЬНЫ в style
+
+Многословные свойства записываются без пробелов в верблюжьем регистре (**CamelCase**).
+
+> elem.style.backgroundColor = "#f00";
+>
+> Исключение: elem.style.**float** => elem.style.**cssFloat**
+```
+**Префиксы:**
+elem.style.MozBorderRadius = "5px";
+```
+### 
+### 
+### 
+### 
+### 
+### 
 
 
 
