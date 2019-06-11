@@ -134,23 +134,23 @@ alert(document.body instanceof Node); // true
 Детальное описание свойств и методов каждого DOM-класса дано в спецификации.
 
 ### Свойства узлов
-* nodeName - возвращает название тега (название узла) 
-* tagName - возвращает название тега (название тега)
-* innerHTML - позволяет получить или установить содержимое элемента в виде строки (HTML-код)
+* **nodeName** - возвращает название тега (название узла) 
+* **tagName** - возвращает название тега (название тега)
+* **innerHTML** - позволяет получить или установить содержимое элемента в виде строки (HTML-код)
 
 >Тонкости работы innerHTML:
 >
 >1. innerHTML += перезапишет содержимое, а не добавит дополнительное
 >2. innerHTML в IE9 (для таблиц) только для чтения 
 >3. script вставленный с помощью innerHTML выполнен не будет
-* outerHTML - содержит HTML элемента целиком, не поддаётся изменению
-* nodeValue/data - содержимое текстового узла и комментариев, доступно на запись через data
-* textContent - содержит лишь текст внутри элемента, за вычетом всех <тегов>
-* hidden - технически работает как атрибут style="display: none;", но записывается короче и удобнее
+* **outerHTML** - содержит HTML элемента целиком, не поддаётся изменению
+* **nodeValue/data** - содержимое текстового узла и комментариев, доступно на запись через data
+* **textContent** - содержит лишь текст внутри элемента, за вычетом всех <тегов>
+* **hidden** - технически работает как атрибут style="display: none;", но записывается короче и удобнее
 ### Исследование элементов
-* value - значение для INPUT, SELECT, TEXTAREA
-* id - идентификатор
-* href - адрес ссылки
+* **value** - значение для INPUT, SELECT, TEXTAREA
+* **id** - идентификатор
+* **href** - адрес ссылки
 * ...многие другие...
 
 ## Атрибуты и DOM-свойства
@@ -171,10 +171,10 @@ alert(document.body.myData.name); // Пётр
 
 ### Атрибуты
 Доступ к атрибутам осуществляется при помощи стандартных методов:
-* elem.hasAttribute(name) - проверяет наличие атрибута
-* elem.getAttribute(name) - получает значение атрибута
-* elem.setAttribute(name, value) - устанавливает атрибут
-* elem.removeAttribute(name) - удаляет атрибут
+* **elem.hasAttribute(name);** - проверяет наличие атрибута
+* **elem.getAttribute(name);** - получает значение атрибута
+* **elem.setAttribute(name, value);** - устанавливает атрибут
+* **elem.removeAttribute(name);** - удаляет атрибут
 
 Также все атрибуты элемента можно получить с помощью свойства `elem.attributes`, которое содержит псевдо-массив объектов типа Attr. Данные методы работают со значениями HTML.
 
@@ -190,9 +190,9 @@ alert(document.body.myData.name); // Пётр
 Работать с классами, как со строкой неудобно. Поэтому, кроме `className`, существует свойство `classList` (объект для работы с классами). 
 
 Методы classList:
-* elem.classList.contains("class") - возвращает true/false, в зависимости от того, есть ли у элемента класс "class".
-* elem.classList.add/remove("class") - добавляет/удаляет класс "class".
-* elem.classList.toggle("class") - если класса "class" нет, добавляет его, если есть - удаляет.
+* **elem.classList.contains("class");** - возвращает true/false, в зависимости от того, есть ли у элемента класс "class".
+* **elem.classList.add/remove("class");** - добавляет/удаляет класс "class".
+* **elem.classList.toggle("class");** - если класса "class" нет, добавляет его, если есть - удаляет.
 
 Работа с атрибутами через JS проще:
 ```
@@ -239,8 +239,8 @@ var result = nodeA.compareDocumentPosition(nodeB); //  возвращает би
 Все методы создания, вставки и удаления элемента возвращают элемент.
 
 ### Создание элемента: createElement
-* `document.createElement(tag);` - создаёт новый элемент с указанным тегом
-* `document.createTextNode(text);` - создаёт текстовый узел 
+* **document.createElement(tag);** - создаёт новый элемент с указанным тегом
+* **document.createTextNode(text);** - создаёт текстовый узел 
 
 ### Создание сообщения
 ```
@@ -250,28 +250,55 @@ div.innerHTML = "Hello~(-v-)~"; // Добавляем ему текст
 ```
 
 ### Добавление элемента: appendChild, insertBefore
-* `parentElem.appendChild(elem);` - добавляет `elem` в конец дочерних элементов `parentElem`
-* `parentElem.insertBefore(elem, nextSibling);` - добавляет `elem` перед `nextSibling` в `parentElem`
+* **parentElem.appendChild(elem);** - добавляет `elem` в конец дочерних элементов `parentElem`
+* **parentElem.insertBefore(elem, nextSibling);** - добавляет `elem` перед `nextSibling` в `parentElem`
 
 ### Клонирование узлов: cloneNode
 Проще скопировать элемент и изменить его текст, чем создать новый.
-* `elem.cloneNode(true);` - вернёт глубокую копию элемента
-* `elem.cloneNode(false)` - вернёт копию без детей
+* **elem.cloneNode(true);** - вернёт глубокую копию элемента
+* **elem.cloneNode(false);** - вернёт копию без детей
 
 ### Удаление узлов: removeChild
-* `parentElem.removeChild(elem);` - удаляет `elem` из списка детей `parentElem`
-* `parentElem.replaceChild(newElem, elem);` - заменяет `elem` на `newElem` в списке детей `parentElem`
+* **parentElem.removeChild(elem);** - удаляет `elem` из списка детей `parentElem`
+* **parentElem.replaceChild(newElem, elem);** - заменяет `elem` на `newElem` в списке детей `parentElem`
 
+## Мультивставка: insertAdjacent*, DocumentFragment
+* **elem.insertAdjacentHTML(where, html);** - вставляет произвольный `html` в любое место документа, в том числе и между узлами.
+```
+<li>...</li>(1)<li>(2)elem(3)</li>(4)<li>...</li>
+``` 
+1. beforeBegin - вставит код до обёртки элемента
+2. afterBegin - вставит код вначале элемента
+3. beforeEnd - вставит код в конце элемента
+4. afterEnd - вставит код после обёртки элемента
+* **elem.insertAdjacentElement(where, newElem);** - вставляет не строку `html`, а элемент
+* **elem.insertAdjacentText(where, text);** - создаёт текстовый узел из строки `text` и вставляет его в указанное место относительно `elem`
 
-##
+* DocumentFragment
+```
+var fragment = document.createDocumentFragment(); - кроссбраузерный DOM-объект, который похож на обычный DOM-узел, но им не является.
+```
+В него можно добавить другие узлы, его можно клонировать, но у него нет свойств DOM-узлов: innerHTML, tagName и т.п. 
 
+Это не узел.
 
+Его "Фишка" заключается в том, что когда DocumentFragment вставляется в DOM - он исчезает, а вместо него **остаются его дети**.
 
-##
+## append/prepend, before/after, relaceWith
+Методы, позволяющие вставить что угодно куда угодно:
+* **elem.append(...nodes);** - вставляет `nodes` в конец `node`
+* **elem.prepend(...nodes);** - вставляет `nodes` в начало `node`
+* **elem.after(...nodes);** - вставляет `nodes` после узла `node`
+* **elem.before(...nodes);** - вставляет `nodes` перед узлом `node`
+* **elem.replaceWith(...nodes);** - вставляет `nodes` вместо `node`
 
+## document.write, document.writeln
+* **document.write(str);** - вписывает строку в документ при загрузке HTML-страницы
+* **document.writeln(str);** - вписывает строку с переносом строки
 
-
-##
+## Стили: getComputedStyle
+###
+###
 
 
 
