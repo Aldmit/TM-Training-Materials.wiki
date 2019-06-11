@@ -265,7 +265,7 @@ div.innerHTML = "Hello~(-v-)~"; // Добавляем ему текст
 ## Мультивставка: insertAdjacent*, DocumentFragment
 * **elem.insertAdjacentHTML(where, html);** - вставляет произвольный `html` в любое место документа, в том числе и между узлами.
 ```
-<li>...</li>(1)<li>(2)elem(3)</li>(4)<li>...</li>
+<li>...</li> (1)<li> (2)elem(3) </li>(4) <li>...</li>
 ``` 
 1. beforeBegin - вставит код до обёртки элемента
 2. afterBegin - вставит код вначале элемента
@@ -276,7 +276,8 @@ div.innerHTML = "Hello~(-v-)~"; // Добавляем ему текст
 
 * DocumentFragment
 ```
-var fragment = document.createDocumentFragment(); - кроссбраузерный DOM-объект, который похож на обычный DOM-узел, но им не является.
+var fragment = document.createDocumentFragment();
+// кроссбраузерный DOM-объект, который похож на обычный DOM-узел, но им не является.
 ```
 В него можно добавить другие узлы, его можно клонировать, но у него нет свойств DOM-узлов: innerHTML, tagName и т.п. 
 
