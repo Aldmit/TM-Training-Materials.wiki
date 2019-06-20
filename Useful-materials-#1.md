@@ -66,3 +66,24 @@
 #btn-2:checked ~ .b-slider-inner .b-slider-inner__slides { transform: translate(-980px);}
 #btn-3:checked ~ .b-slider-inner .b-slider-inner__slides { transform: translate(-1960px);}
 ```
+# AJAX
+### PHP
+```
+	$('#button').on('click', function(e){ // При событии
+		var form_data = new FormData(); // Создаём объект данных
+		
+		form_data.append('ключ', значение); // Добавляем данные в объект данных
+		
+		// Отсылаем информацию в обработчик
+		$.ajax({
+			method: "POST", // Метод ( type: "POST",)
+			url: "../search_handler.php", // Принимающий файл
+			data: form_data, // Объект, которым кидаемся (Данные)
+			contentType: false, // Отключаем стандартную кодировку при отправке
+			processData: false, // Указываем на то, что нам не нужна конвертация в какой-то формат
+			success: function(data){ // В случае успешного получения данных
+				if(data) { console.log("Успех!"); }
+			}
+		});
+	}); 
+```
