@@ -67,7 +67,7 @@
 #btn-3:checked ~ .b-slider-inner .b-slider-inner__slides { transform: translate(-1960px);}
 ```
 # AJAX
-### PHP
+### HTML
 ```
 	$('#button').on('click', function(e){ // При событии
 		var form_data = new FormData(); // Создаём объект данных
@@ -86,4 +86,40 @@
 			}
 		});
 	}); 
+```
+# MIME
+### PHP-обработчик
+```
+	function sendMessage($data){ // Функция MIME
+		// формирование переменных для функции mail()
+		$to = "aldmitwork@yandex.ru"; // Адрес получателя
+		$from = 'Yansex@webmaser.ru'; // Адрес отправителя
+		$subject = "Заполнена контактная форма с ".$_SERVER['HTTP_REFERER']."Название формы "; // Заголовок письма
+		$boundary = md5(date('r', time())); // формирование разделителя разделов
+		$filesize = ''; // Понадобится для определения размера файла
+		$headers = "MIME-Version: 1.0\r\n"; // формирование служебной информации для разметки MIME
+		$headers .= "From: " . $from . "\r\n"; // Формирование адреса отправителя
+		$headers .= "Reply-To: " . $from . "\r\n"; 
+		$headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n"; // Определение типа контента
+		/*
+			Разметка разделов по MIME:
+				Так задаётся тип раздела (Content-Type: multipart/mixed;)
+				Так показывается вложенность разделов (boundary=\"$boundary\")
+				Так разделы разграничиваются (--$boundary)
+				Так происходит закрытие формирования сообщения (--$boundary--")
+				Доп. информацию искать по запросам "Письма на MIME"
+		*/
+		$message="
+			Content-Type: multipart/mixed; boundary=\"$boundary\" 
+			--$boundary
+			Заявка на Грин карту:
+			Территория покрытия: ".$data." 
+			--$boundary--";
+		if(mail($to, $subject, $message, $headers)){
+			//	header(''); // Тут можно указать адрес перенаправления
+			echo "Ваше сообщение отправлено успешно";
+		}else{
+			echo "Ваше сообщение не отправлено";
+		}
+	}
 ```
