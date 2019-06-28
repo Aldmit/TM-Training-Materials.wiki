@@ -66,7 +66,7 @@
 #btn-2:checked ~ .b-slider-inner .b-slider-inner__slides { transform: translate(-980px);}
 #btn-3:checked ~ .b-slider-inner .b-slider-inner__slides { transform: translate(-1960px);}
 ```
-# AJAX
+# AJAX + CONNECT DB
 ### HTML
 ```
 	$('#button').on('click', function(e){ // При событии
@@ -86,6 +86,25 @@
 			}
 		});
 	}); 
+```
+### PHP
+```
+	// Открытие соединения с БД
+	$conn = mysqli_connect("адрес сервера (localhost)", "имя пользователя", "пароль")
+		or die("Нет соединения: " . mysqli_error());
+		
+	mysqli_select_db($conn ,"название базы данных");
+	
+	// Если есть ошибка, то выводим, иначе работаем дальше
+	if ($mysqli->connect_error)	return die('Ошибка : ('. $mysqli->connect_errno .')'. $mysqli->connect_error);
+	else{
+		// Добавление записей в таблицу
+			$sql = "INSERT INTO `wp_rating_manager` (`level`) VALUES ('$mass[0]')";
+			$arr = mysqli_query($conn, $sql) or die("Ошибка " . mysqli_error($conn));
+		}
+	}
+	// Закрытие соединения
+	mysqli_close($conn);
 ```
 # MIME
 ### PHP-обработчик
